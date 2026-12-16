@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#define LICZBA_RZUTOW 10000
+#define WYSOKOSC 20
+int main(void)
+{
+    float T[13] = {0};
+    int licznik[13] = {0};
+    int wys[13] = {0};
+    int i, wiersz, kostka1, kostka2, suma, max_idx = 2;
+    float max_val;
+    srand((unsigned)time(NULL));
+    for (i = 0; i < LICZBA_RZUTOW; i++) {
+        kostka1 = rand() % 6 + 1;
+        kostka2 = rand() % 6 + 1;
+        suma = kostka1 + kostka2;
+        licznik[suma]++;
+    }
+    for (i = 2; i <= 12; i++) {
+        T[i] = licznik[i] * 100.0f / LICZBA_RZUTOW;
+        if (T[i] > T[max_idx])
+            max_idx = i;
+    }
+    printf("Suma oczek   Czestosc [%%]\n");
+    for (i = 2; i <= 12; i++)
+        printf("%5d        %8.2f\n", i, T[i]);
+    printf("\n");
+    max_val = T[max_idx];
+    for (i = 2; i <= 12; i++)
+        wys[i] = (int)(T[i] * WYSOKOSC / max_val + 0.5f);
+    for (wiersz = WYSOKOSC; wiersz >= 1; wiersz--) {
+        for (i = 2; i <= 12; i++) {
+            if (wys[i] >= wiersz)
+                printf("   *   ");
+            else
+                printf("       ");
+        }
+        printf("\n");
+    }
+    for (i = 2; i <= 12; i++)
+        printf("%7d", i);
+    printf("\n");
+    for (i = 2; i <= 12; i++)
+        printf("%7.2f", T[i]);
+    printf("\n");
+    return 0;
+}
